@@ -139,5 +139,11 @@ class TaskControllerTest {
                         .with(httpBasic("admin", "admin123")))
                 .andExpect(status().is2xxSuccessful());
     }
+    @Test
+    void admin_canReadTasks() throws Exception {
+        mockMvc.perform(get("/tasks").with(httpBasic("admin", "admin123")))
+                .andExpect(status().isOk());
+    }
+
 
 }
